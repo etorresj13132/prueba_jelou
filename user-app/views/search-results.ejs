@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados de la Búsqueda</title>
+</head>
+<body>
+    <h1>Resultados de la Búsqueda para: "<%= query %>"</h1>
+
+    <% if (users.length > 0) { %>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% users.forEach(user => { %>
+                    <tr>
+                        <td><%= user.id %></td>
+                        <form action="/update" method="POST">
+                            <input type="hidden" name="id" value="<%= user.id %>">
+                            <td><input type="text" name="name" value="<%= user.name %>" required></td>
+                            <td><input type="email" name="email" value="<%= user.email %>" required></td>
+                            <td>
+                                <button type="submit">Actualizar</button>
+                            </td>
+                        </form>
+                        <td>
+                            <form action="/delete" method="POST">
+                                <input type="hidden" name="id" value="<%= user.id %>">
+                                <button type="submit">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    <% } else { %>
+        <p>No se encontraron usuarios.</p>
+    <% } %>
+
+    <br>
+    <a href="/">Volver a la página principal</a>
+</body>
+</html>
